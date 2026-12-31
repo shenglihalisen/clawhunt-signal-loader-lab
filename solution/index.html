@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脉冲信号 · 网络与同步加载动画集</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>脉冲信号 <em>SIGNAL LOADERS</em></h1>
+  </div>
+  <p class="sub">6 种网络/同步 SVG 加载动画 · 2400 ms 时间轴 · 参数与哈希可复算</p>
+</header>
+
+<main class="layout">
+  <section class="stage-card">
+    <div class="stage-head">
+      <div>
+        <h2 id="caption">信号波</h2>
+        <p class="stage-sub" id="formula">hᵢ = 12 + 40·(0.5+0.5·sin(2π(2u−0.12i)))</p>
+      </div>
+      <span class="tag" id="loaderTag">signal-wave</span>
+    </div>
+    <div class="stage" id="stage" aria-label="加载动画预览"></div>
+    <div class="stage-foot">
+      <span id="timecode">t = 0.000 s</span>
+      <span id="playState">暂停</span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h3>选择加载器</h3>
+    <div class="tabs" id="loaderTabs" role="tablist">
+      <button data-loader="signal-wave" class="tab active">信号波</button>
+      <button data-loader="packet-hop" class="tab">数据包跳转</button>
+      <button data-loader="handshake" class="tab">双向握手</button>
+      <button data-loader="buffer-ring" class="tab">缓冲进度</button>
+      <button data-loader="sync-orbit" class="tab">同步轨道</button>
+      <button data-loader="check-grid" class="tab">校验格</button>
+    </div>
+
+    <div class="spec" id="specCard">
+      <div class="spec-row"><span>族</span><b id="specFamily">wave</b></div>
+      <div class="spec-row"><span>周期</span><b>2400 ms</b></div>
+      <div class="spec-row"><span>元素</span><b id="specCount">5</b></div>
+      <p class="spec-desc" id="specDesc">五根竖条构成行波，两倍频起伏，相邻相位差 0.12。</p>
+    </div>
+
+    <div class="btns">
+      <button id="btn-play" class="primary">⏸ 暂停</button>
+      <button id="btn-reset">↺ 回到 0</button>
+    </div>
+    <label class="scrub-row">
+      <span>时间轴</span>
+      <input type="range" id="scrub" min="0" max="2400" step="10" value="0">
+    </label>
+    <div class="speed" id="speedRow">
+      <span>速度</span>
+      <button data-speed="0.25">0.25×</button>
+      <button data-speed="0.5">0.5×</button>
+      <button data-speed="1" class="active">1×</button>
+      <button data-speed="2">2×</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="chk-theme"> 亮色主题</label>
+      <label><input type="checkbox" id="chk-reduce"> 减少动态</label>
+    </div>
+    <div class="btns">
+      <button id="btn-copy">复制当前 SVG</button>
+      <button id="btn-sprite">导出 Sprite</button>
+    </div>
+    <p class="hint" id="copyStatus">空格：播放/暂停 · ←/→：步进 30 ms</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>脉冲信号 1.0 · 6 组网络与同步 SVG 加载动画 · 2400 ms 时间轴</span>
+  <span id="diagFlag"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

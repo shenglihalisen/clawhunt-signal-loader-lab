@@ -1,0 +1,372 @@
+{
+ "task": "signal-loader-lab",
+ "checks_total": 72,
+ "passed": 72,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "file exists: README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: LICENSE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: PROVENANCE.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: rubric.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: task/brief.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/spec.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/reference.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/index.html",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/styles.css",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/app.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/capture_reference.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/verify.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "solution has no external http(s) references (xmlns excluded)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no package.json / node_modules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rubric defines V1-V5 / F1-F6 / Q1-Q6 / negative checks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "brief covers R1-R10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "README is bilingual",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page loads with zero console errors",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "title contains 脉冲信号",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exactly 6 loader tabs rendered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default loader is signal-wave",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default state is playing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "playback advances time",
+   "ok": true,
+   "detail": "(280, 829.9)"
+  },
+  {
+   "name": "aggregate FNV-1a hash: JS == Python (956f5452)",
+   "ok": true,
+   "detail": "956f5452"
+  },
+  {
+   "name": "paramsAt(id, 877) equals Python for all 6 loaders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "paramsAt(signal-wave, 0) equals Python",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tab click switches loader to packet-hop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "packet-hop renders track + core + 3 packet dots",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" data-loader=\"packet-hop\"><rect class=\"track\" x=\"20\" y=\"20\" width=\"60\" height=\"60\" rx=\"8\"></rect><c"
+  },
+  {
+   "name": "handshake renders track + 2 dashed arcs",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" data-loader=\"handshake\"><circle class=\"track\" cx=\"50\" cy=\"50\" r=\"30\"></circle><circle class=\"ring "
+  },
+  {
+   "name": "buffer-ring renders 1 dashed ring + 3 pulses",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" data-loader=\"buffer-ring\"><circle class=\"track\" cx=\"50\" cy=\"50\" r=\"34\"></circle><circle class=\"rin"
+  },
+  {
+   "name": "check-grid renders exactly 16 cells with opacity",
+   "ok": true,
+   "detail": "16"
+  },
+  {
+   "name": "sync-orbit renders 4 orbital cells + guide + core",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" data-loader=\"sync-orbit\"><ellipse class=\"guide\" cx=\"50\" cy=\"50\" rx=\"34\" ry=\"22\"></ellipse><circle "
+  },
+  {
+   "name": "scrubber input freezes at t=1200 and pauses",
+   "ok": true,
+   "detail": "{'t': 1200, 'loader': 'sync-orbit', 'playing': False, 'speed': 1, 'theme': 'dark', 'reduce': False}"
+  },
+  {
+   "name": "timecode shows 1.200 s",
+   "ok": true,
+   "detail": "t = 1.200 s"
+  },
+  {
+   "name": "play button resumes playback",
+   "ok": true,
+   "detail": "(1200, 1633.3000000000002)"
+  },
+  {
+   "name": "pause button stops playback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reset sets t=0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "speed button sets 2x",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ArrowRight steps +30 ms and pauses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Space toggles play on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Space toggles play off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "theme toggle switches body to light",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "theme toggle switches back to dark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduce-motion toggle freezes playback and shows frozen state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduce-motion toggle off restores playable state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "copy button produces an SVG string with xmlns + viewBox",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" data-loader=\"sync-orbit\"><ellipse class=\"guide\" cx=\"50\" cy"
+  },
+  {
+   "name": "sprite export contains 6 symbols with ld-* ids",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" style=\"display:none\">\n  <symbol id=\"ld-signal-wave\" viewBox=\"0 0 100 100\"><line "
+  },
+  {
+   "name": "exported sprite equals independent expectation (ids)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors after interactions",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "?loader=handshake&t=600 freezes at t=600 paused",
+   "ok": true,
+   "detail": "{'t': 600, 'loader': 'handshake', 'playing': False, 'speed': 1, 'theme': 'dark', 'reduce': False}"
+  },
+  {
+   "name": "frozen handshake markup exposes data-loader=handshake and 3 circles",
+   "ok": true,
+   "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" data-loader=\"handshake\"><circle class=\"track\" cx=\"50\" cy=\""
+  },
+  {
+   "name": "?diag=1 emits parseable diagnostics",
+   "ok": true,
+   "detail": "{\"t\":600,\"loader\":\"signal-wave\",\"playing\":false,\"speed\":1,\"theme\":\"dark\",\"reduce\":false,\"scrollWidth\":1440,\"innerWidth\":"
+  },
+  {
+   "name": "all loaded resources come from 127.0.0.1",
+   "ok": true,
+   "detail": "['http://127.0.0.1:8172/solution/styles.css', 'http://127.0.0.1:8172/solution/app.js']"
+  },
+  {
+   "name": "deterministic screenshot: two loads share SHA-256",
+   "ok": true,
+   "detail": "('f344732b726c9adc', 'f344732b726c9adc')"
+  },
+  {
+   "name": "reference.png similarity >= 0.99",
+   "ok": true,
+   "detail": "1.0000 px_diff>12=0.000%"
+  },
+  {
+   "name": "768 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(768, 768)"
+  },
+  {
+   "name": "390 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(390, 390)"
+  },
+  {
+   "name": "evidence exists: shot_390.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_768.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_1440.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS defines :focus-visible styles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS honours prefers-reduced-motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: page exposes keyboard-focusable controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README embeds a screenshot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README has a known-limits section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: unknown ?loader falls back to signal-wave",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: ?t beyond period wraps modulo 2400",
+   "ok": true,
+   "detail": "1599"
+  },
+  {
+   "name": "markup: <html lang> and viewport meta present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: no inline onclick handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: every control stays in the tab order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stability: paramsAt finite across 6 loaders × 12 samples",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "reference_similarity": 1.0,
+ "determinism_sha256": "f344732b726c9adc50596c5e1c57b857bc1909aba4f56ee0db9fb7e512d48043",
+ "agg_hash_js": "956f5452",
+ "agg_hash_python": "956f5452"
+}
