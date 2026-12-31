@@ -30,7 +30,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 见 `verification-evidence.json` 末行 |
+| `python tools/verify.py` | `ALL CHECKS PASSED (77/77)` |
 | `paramsAt` 独立复算 | 6 加载器 × 40 采样 = 240 条向量 JS == Python |
 | FNV-1a 聚合哈希 | JS == Python（`Math.imul` 防溢出） |
 | 确定性截图 | 同一 URL 两次加载 SHA-256 一致（见 `verification-evidence.json`） |
