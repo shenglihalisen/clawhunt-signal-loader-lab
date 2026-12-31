@@ -163,6 +163,10 @@
   var freezeT = q.has("t") ? parseFloat(q.get("t")) : null;
   if (freezeT !== null && isFinite(freezeT)) { S.t = ((freezeT % PERIOD) + PERIOD) % PERIOD; S.playing = false; }
   if (q.get("reduce") === "1") S.reduce = true;
+  if (q.get("size") && ["100", "200", "300"].indexOf(q.get("size")) >= 0) S.size = parseInt(q.get("size"), 10);
+  if (q.get("guides") === "1") S.guides = true;
+  if (q.get("theme") === "light") S.theme = "light";
+  if (q.get("speed") && ["0.25", "0.5", "1", "2"].indexOf(q.get("speed")) >= 0) S.speed = parseFloat(q.get("speed"));
   try {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches && freezeT === null) S.reduce = true;
   } catch (e) {}
@@ -186,6 +190,9 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("#speedRow button"), function (b) {
       b.classList.toggle("active", parseFloat(b.getAttribute("data-speed")) === S.speed);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#sizeRow button"), function (b) {
+      b.classList.toggle("active", parseInt(b.getAttribute("data-size"), 10) === S.size);
     });
   }
 
@@ -328,7 +335,7 @@
     aggHash: function () { return fnv1a(digestString()); },
     svgOf: svgOf,
     spriteSVG: spriteSVG,
-    state: function () { return { t: S.t, loader: S.loader, playing: S.playing, speed: S.speed, theme: S.theme, reduce: S.reduce }; },
+    state: function () { return { t: S.t, loader: S.loader, playing: S.playing, speed: S.speed, theme: S.theme, reduce: S.reduce, guides: S.guides, size: S.size }; },
     setLoader: setLoader,
     setTime: function (t) { S.t = ((t % PERIOD) + PERIOD) % PERIOD; S.playing = false; lastTs = 0; render(); },
     setSpeed: function (s) { S.speed = s; updateChrome(); },
@@ -341,7 +348,10 @@
 
   // boot
   $("chk-reduce").checked = S.reduce;
+  $("chk-guides").checked = S.guides;
+  $("chk-theme").checked = S.theme === "light";
   document.body.setAttribute("data-theme", S.theme);
+  $("stage").style.setProperty("--stage-size", S.size + "px");
   render();
   window.requestAnimationFrame(tick);
 })();

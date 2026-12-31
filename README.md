@@ -13,6 +13,7 @@
 双击 `solution/index.html`（零依赖、无外链、无外部字体）。
 
 - `?loader=signal-wave&t=600`：定格在 600 ms
+- `?size=100|200|300&guides=1&theme=light&speed=0.5&reduce=1`：深链到尺寸 / 网格 / 主题 / 速度 / 减少动态
 - `?diag=1`：页脚输出诊断 JSON
 
 ## 六组加载器
@@ -30,7 +31,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | `ALL CHECKS PASSED (77/77)` |
+| `python tools/verify.py` | `ALL CHECKS PASSED (80/80)` |
 | `paramsAt` 独立复算 | 6 加载器 × 40 采样 = 240 条向量 JS == Python |
 | FNV-1a 聚合哈希 | JS == Python（`Math.imul` 防溢出） |
 | 确定性截图 | 同一 URL 两次加载 SHA-256 一致（见 `verification-evidence.json`） |
@@ -41,6 +42,7 @@
 - 所有状态向量用 ×1000 整数写死，而不是直接比浮点：浏览器与 Python 的三角函数末位差异不会造成误判，也让 240 条采样可逐字符对齐。
 - 构造网格只用 `<line>` 叠加，不污染动画本身的 `<rect>` / `<circle>` 计数；导出的 Sprite 永远是干净的 6 个 symbol。
 - 尺寸切换只改舞台显示大小，SVG viewBox 恒为 `0 0 100 100`，保证复制与 Sprite 在不同尺寸下等比缩放。
+- 深链参数走严格白名单：`size` / `speed` / `theme` / `guides` 只接受枚举值，非法值静默回落默认，不会把坏参数带进状态。
 
 ## 说明
 

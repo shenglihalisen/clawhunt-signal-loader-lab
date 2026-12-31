@@ -495,6 +495,24 @@ def main():
 
         check("stability: paramsAt finite across 6 loaders × 12 samples", b.ev("(function(){var ls=window.__app.loaders();for(var i=0;i<ls.length;i++){for(var t=0;t<2400;t+=200){var v=window.__app.paramsAt(ls[i],t);for(var j=0;j<v.length;j++){if(!isFinite(v[j]))return false;}}}return true;})()"))
 
+        # ---- round-3 additions: URL deep links ----
+        b.go(base + "?loader=check-grid&t=600&size=200&guides=1&theme=light&speed=2")
+        st = b.ev("window.__app.state()")
+        check("URL params restore loader/t/size/guides/theme/speed",
+              st.get("loader") == "check-grid" and abs(st.get("t", -1) - 600) < 1e-6 and st.get("size") == 200
+              and st.get("guides") is True and st.get("theme") == "light" and st.get("speed") == 2, st)
+        check("URL deep link is reflected in chrome and first paint",
+              "200px" in (b.ev("document.getElementById('stage').style.getPropertyValue('--stage-size')") or "")
+              and b.ev("document.body.getAttribute('data-theme')") == "light"
+              and b.ev("document.querySelectorAll('#stage svg g.guides line').length") >= 20
+              and b.ev("document.getElementById('chk-guides').checked") is True
+              and b.ev("document.querySelectorAll('#sizeRow button.active').length") == 1)
+        b.go(base + "?size=999&speed=7&theme=purple&guides=yes&loader=nope")
+        st2 = b.ev("window.__app.state()")
+        check("invalid URL params fall back to defaults",
+              st2.get("size") == 300 and st2.get("speed") == 1 and st2.get("theme") == "dark"
+              and st2.get("guides") is False and st2.get("loader") == "signal-wave", st2)
+
     finally:
         b.close()
         srv.shutdown()

@@ -1,7 +1,7 @@
 {
  "task": "signal-loader-lab",
- "checks_total": 77,
- "passed": 77,
+ "checks_total": 80,
+ "passed": 80,
  "all_passed": true,
  "checks": [
   {
@@ -122,7 +122,7 @@
   {
    "name": "playback advances time",
    "ok": true,
-   "detail": "(246.5999999999999, 830)"
+   "detail": "(296.6999999999998, 863.2999999999997)"
   },
   {
    "name": "aggregate FNV-1a hash: JS == Python (956f5452)",
@@ -172,7 +172,7 @@
   {
    "name": "scrubber input freezes at t=1200 and pauses",
    "ok": true,
-   "detail": "{'t': 1200, 'loader': 'sync-orbit', 'playing': False, 'speed': 1, 'theme': 'dark', 'reduce': False}"
+   "detail": "{'t': 1200, 'loader': 'sync-orbit', 'playing': False, 'speed': 1, 'theme': 'dark', 'reduce': False, 'guides': False, 'size': 300}"
   },
   {
    "name": "timecode shows 1.200 s",
@@ -182,7 +182,7 @@
   {
    "name": "play button resumes playback",
    "ok": true,
-   "detail": "(1200, 1633.4)"
+   "detail": "(1200, 1633.3000000000002)"
   },
   {
    "name": "pause button stops playback",
@@ -257,7 +257,7 @@
   {
    "name": "?loader=handshake&t=600 freezes at t=600 paused",
    "ok": true,
-   "detail": "{'t': 600, 'loader': 'handshake', 'playing': False, 'speed': 1, 'theme': 'dark', 'reduce': False}"
+   "detail": "{'t': 600, 'loader': 'handshake', 'playing': False, 'speed': 1, 'theme': 'dark', 'reduce': False, 'guides': False, 'size': 300}"
   },
   {
    "name": "frozen handshake markup exposes data-loader=handshake and 3 circles",
@@ -277,7 +277,7 @@
   {
    "name": "deterministic screenshot: two loads share SHA-256",
    "ok": true,
-   "detail": "('bcd45816af5c2fac', 'bcd45816af5c2fac')"
+   "detail": "('28017958bc54708f', '28017958bc54708f')"
   },
   {
    "name": "reference.png similarity >= 0.99",
@@ -388,10 +388,25 @@
    "name": "stability: paramsAt finite across 6 loaders × 12 samples",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "URL params restore loader/t/size/guides/theme/speed",
+   "ok": true,
+   "detail": "{'t': 600, 'loader': 'check-grid', 'playing': False, 'speed': 2, 'theme': 'light', 'reduce': False, 'guides': True, 'size': 200}"
+  },
+  {
+   "name": "URL deep link is reflected in chrome and first paint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid URL params fall back to defaults",
+   "ok": true,
+   "detail": "{'t': 333.3, 'loader': 'signal-wave', 'playing': True, 'speed': 1, 'theme': 'dark', 'reduce': False, 'guides': False, 'size': 300}"
   }
  ],
  "reference_similarity": 1.0,
- "determinism_sha256": "bcd45816af5c2faca2b7c4e6154f69919dfead3ea731f1145d9e8e27a7770254",
+ "determinism_sha256": "28017958bc54708fcc9117d1e903da903c2163b625fed0d1185d7a74f4c94d06",
  "agg_hash_js": "956f5452",
  "agg_hash_python": "956f5452"
 }
