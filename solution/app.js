@@ -112,8 +112,19 @@
     return s;
   }
 
-  function svgOf(id, t) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-loader="' + id + '">' + bodyOf(id, t) + "</svg>";
+  function guidesMarkup() {
+    var g = '<g class="guides" stroke="currentColor" stroke-width="0.4" opacity="0.28">';
+    for (var k = 10; k < 100; k += 10) {
+      g += '<line x1="' + k + '" y1="0" x2="' + k + '" y2="100"></line>';
+      g += '<line x1="0" y1="' + k + '" x2="100" y2="' + k + '"></line>';
+    }
+    g += '<line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="2 2"></line>';
+    g += '<line x1="0" y1="50" x2="100" y2="50" stroke-dasharray="2 2"></line>';
+    return g + '</g>';
+  }
+  function svgOf(id, t, withGuides) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-loader="' + id + '">'
+      + (withGuides ? guidesMarkup() : '') + bodyOf(id, t) + "</svg>";
   }
 
   function spriteSVG() {
@@ -145,7 +156,7 @@
   }
 
   // ---------- state ----------
-  var S = { t: 0, playing: true, speed: 1, loader: "signal-wave", theme: "dark", reduce: false };
+  var S = { t: 0, playing: true, speed: 1, loader: "signal-wave", theme: "dark", reduce: false, guides: false, size: 300 };
 
   var q = new URLSearchParams(location.search);
   if (q.get("loader") && loaderOf(q.get("loader")).id === q.get("loader")) S.loader = q.get("loader");
@@ -164,6 +175,8 @@
     $("specFamily").textContent = ld.family;
     $("specCount").textContent = String(ld.elems);
     $("specDesc").textContent = ld.desc;
+    $("specVector").textContent = paramsAt(S.loader, S.t).slice(0, 12).join(",");
+    $("stage").style.setProperty("--stage-size", S.size + "px");
     $("timecode").textContent = "t = " + (S.t / 1000).toFixed(3) + " s";
     $("playState").textContent = S.reduce ? "减少动态：定格" : (S.playing ? "播放" : "暂停");
     $("btn-play").textContent = S.playing ? "⏸ 暂停" : "▶ 播放";
@@ -177,7 +190,7 @@
   }
 
   function render() {
-    $("stage").innerHTML = svgOf(S.loader, S.t);
+    $("stage").innerHTML = svgOf(S.loader, S.t, S.guides);
     updateChrome();
     syncDiag();
   }
@@ -190,7 +203,7 @@
       var dt = Math.min(80, ts - lastTs);
       lastTs = ts;
       S.t = (S.t + dt * S.speed) % PERIOD;
-      $("stage").innerHTML = svgOf(S.loader, S.t);
+      $("stage").innerHTML = svgOf(S.loader, S.t, S.guides);
       $("timecode").textContent = "t = " + (S.t / 1000).toFixed(3) + " s";
       $("scrub").value = String(Math.round(S.t));
     } else {
@@ -234,6 +247,20 @@
     S.theme = $("chk-theme").checked ? "light" : "dark";
     document.body.setAttribute("data-theme", S.theme);
     syncDiag();
+  });
+  $("chk-guides").addEventListener("change", function () {
+    S.guides = $("chk-guides").checked;
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#sizeRow button"), function (b) {
+    b.addEventListener("click", function () {
+      S.size = parseInt(b.getAttribute("data-size"), 10);
+      Array.prototype.forEach.call(document.querySelectorAll("#sizeRow button"), function (x) {
+        x.classList.toggle("active", x === b);
+      });
+      updateChrome();
+      syncDiag();
+    });
   });
   $("chk-reduce").addEventListener("change", function () {
     S.reduce = $("chk-reduce").checked;

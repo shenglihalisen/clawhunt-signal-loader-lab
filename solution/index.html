@@ -46,6 +46,7 @@
       <div class="spec-row"><span>族</span><b id="specFamily">wave</b></div>
       <div class="spec-row"><span>周期</span><b>2400 ms</b></div>
       <div class="spec-row"><span>元素</span><b id="specCount">5</b></div>
+      <div class="spec-row"><span>参数向量</span><b id="specVector">—</b></div>
       <p class="spec-desc" id="specDesc">五根竖条构成行波，两倍频起伏，相邻相位差 0.12。</p>
     </div>
 
@@ -64,9 +65,16 @@
       <button data-speed="1" class="active">1×</button>
       <button data-speed="2">2×</button>
     </div>
+    <div class="speed" id="sizeRow">
+      <span>尺寸</span>
+      <button data-size="100">100</button>
+      <button data-size="200">200</button>
+      <button data-size="300" class="active">300</button>
+    </div>
     <div class="toggles">
       <label><input type="checkbox" id="chk-theme"> 亮色主题</label>
       <label><input type="checkbox" id="chk-reduce"> 减少动态</label>
+      <label><input type="checkbox" id="chk-guides"> 构造网格</label>
     </div>
     <div class="btns">
       <button id="btn-copy">复制当前 SVG</button>

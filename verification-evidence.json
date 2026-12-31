@@ -1,7 +1,7 @@
 {
  "task": "signal-loader-lab",
- "checks_total": 72,
- "passed": 72,
+ "checks_total": 77,
+ "passed": 77,
  "all_passed": true,
  "checks": [
   {
@@ -122,7 +122,7 @@
   {
    "name": "playback advances time",
    "ok": true,
-   "detail": "(280, 829.9)"
+   "detail": "(246.5999999999999, 830)"
   },
   {
    "name": "aggregate FNV-1a hash: JS == Python (956f5452)",
@@ -182,7 +182,7 @@
   {
    "name": "play button resumes playback",
    "ok": true,
-   "detail": "(1200, 1633.3000000000002)"
+   "detail": "(1200, 1633.4)"
   },
   {
    "name": "pause button stops playback",
@@ -277,7 +277,7 @@
   {
    "name": "deterministic screenshot: two loads share SHA-256",
    "ok": true,
-   "detail": "('f344732b726c9adc', 'f344732b726c9adc')"
+   "detail": "('bcd45816af5c2fac', 'bcd45816af5c2fac')"
   },
   {
    "name": "reference.png similarity >= 0.99",
@@ -345,6 +345,31 @@
    "detail": "1599"
   },
   {
+   "name": "guides toggle and size buttons exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "guides overlay draws only lines (no rect/circle pollution)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size button 200 updates stage size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "specVector matches paramsAt first 12 values",
+   "ok": true,
+   "detail": "32000,45691,51961,47410,34507"
+  },
+  {
+   "name": "exported sprite stays clean (no guides)",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "markup: <html lang> and viewport meta present",
    "ok": true,
    "detail": ""
@@ -366,7 +391,7 @@
   }
  ],
  "reference_similarity": 1.0,
- "determinism_sha256": "f344732b726c9adc50596c5e1c57b857bc1909aba4f56ee0db9fb7e512d48043",
+ "determinism_sha256": "bcd45816af5c2faca2b7c4e6154f69919dfead3ea731f1145d9e8e27a7770254",
  "agg_hash_js": "956f5452",
  "agg_hash_python": "956f5452"
 }

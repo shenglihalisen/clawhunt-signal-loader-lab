@@ -469,6 +469,24 @@ def main():
         check("edge: ?t beyond period wraps modulo 2400", abs(b.ev("window.__app.state().t") - 1599) < 1e-6, b.ev("window.__app.state().t"))
 
 
+        # ---- round-2 interaction & drafting-depth assertions ----
+        check("guides toggle and size buttons exist",
+              b.ev("!!document.getElementById('chk-guides')")
+              and b.ev("document.querySelectorAll('#sizeRow button[data-size]').length") == 3)
+        b.go(base + "?loader=signal-wave&t=600")
+        b.ev("(function(){var c=document.getElementById('chk-guides');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));return 1;})()")
+        check("guides overlay draws only lines (no rect/circle pollution)",
+              b.ev("document.querySelectorAll('#stage svg g.guides line').length") >= 20
+              and b.ev("document.querySelectorAll('#stage svg g.guides rect, #stage svg g.guides circle').length") == 0)
+        b.ev("document.querySelectorAll('#sizeRow button')[1].click()")
+        check("size button 200 updates stage size", "200px" in (b.ev("document.getElementById('stage').style.getPropertyValue('--stage-size')") or ""))
+        vec = b.ev("document.getElementById('specVector').textContent")
+        check("specVector matches paramsAt first 12 values", vec == ",".join(str(x) for x in params_at("signal-wave", 600)[:12]), vec)
+        b.ev("document.getElementById('btn-sprite').click()")
+        sprite = b.ev("window.__app.lastSprite") or ""
+        check("exported sprite stays clean (no guides)", "g class=\"guides\"" not in sprite and sprite.count("<symbol") == 6)
+        b.go(base + "?loader=signal-wave&t=600")
+
         # ---- round-3 additions: markup hygiene, tab order, numeric stability ----
         html_txt = open(os.path.join(ROOT, "solution", "index.html"), encoding="utf-8").read()
         check("markup: <html lang> and viewport meta present", ("lang=\"zh-CN\"" in html_txt) and ("name=\"viewport\"" in html_txt))

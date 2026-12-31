@@ -147,3 +147,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     scroll-behavior: auto !important;
   }
 }
+
+.stage { --stage-size: 300px; }
+.stage svg { width: var(--stage-size); height: var(--stage-size); transition: width 0.15s ease, height 0.15s ease; }
+.guides { fill: none; pointer-events: none; }
+#specVector { font-family: var(--mono); font-size: 10px; font-weight: 400; word-break: break-all; }
